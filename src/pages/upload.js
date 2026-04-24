@@ -26,7 +26,10 @@ export function renderUpload() {
         </div>
         
         <div style="text-align: center; margin: 1.5rem 0;">
-          <button id="transcribeBtn" class="btn btn-primary">Start Transcription</button>
+          <div style="background: rgba(248,113,113,0.1); border: 1px solid var(--red); color: #fca5a5; padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem; text-align: left; font-size: 0.85rem;">
+            <strong>Note:</strong> Browser-native Web Speech API cannot directly process audio files. It only listens to your microphone. To transcribe this file, the app will play it out loud. <strong>Please turn up your speakers and ensure your microphone can hear the audio.</strong>
+          </div>
+          <button id="transcribeBtn" class="btn btn-primary">Start Transcription via Speakers</button>
         </div>
       </div>
 

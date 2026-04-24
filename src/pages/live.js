@@ -83,20 +83,6 @@ export function setupLive() {
       seconds++;
       metricTime.textContent = formatTime(seconds);
     }, 1000);
-
-    // Request Mic for waveform
-    if (!stream) {
-      navigator.mediaDevices.getUserMedia({ audio: true, video: false })
-        .then(s => {
-          stream = s;
-          visualizer.connectMicrophone(stream);
-        })
-        .catch(e => {
-          console.error("Mic access denied for waveform:", e);
-        });
-    } else {
-      visualizer.connectMicrophone(stream);
-    }
   });
 
   engine.onResult((result) => {
@@ -121,10 +107,20 @@ export function setupLive() {
     visualizer.stop();
   });
 
-  recordBtn.addEventListener('click', () => {
+  recordBtn.addEventListener('click', async () => {
     if (engine.isListening) {
       engine.stop();
     } else {
+      if (!stream) {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+          visualizer.connectMicrophone(stream);
+        } catch (e) {
+          console.error("Mic access denied:", e);
+          statusText.textContent = "Error: Microphone access denied";
+          return;
+        }
+      }
       engine.start();
     }
   });
